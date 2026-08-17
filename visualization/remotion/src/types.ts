@@ -1,0 +1,31 @@
+export type ArtifactRef = string | {path: string; dtype: string; shape: number[]; order: string; sha256: string};
+export type Manifest = {
+  schema_version: 1;
+  run_id: string;
+  is_fixture: boolean;
+  created_at: string;
+  dataset: {name: string; split: string; sample_count: number};
+  seed: number;
+  model: Record<string, unknown>;
+  training: Record<string, unknown>;
+  classes: Array<{id: number; name: string; color: string}>;
+  samples: string;
+  metrics: string;
+  story: string;
+  representations: Record<'random_init' | 'trained' | 'collapsed', Record<string, ArtifactRef>>;
+  files: Array<{path: string; bytes: number; sha256: string}>;
+};
+export type Sample = {sample_id: string; split: string; index: number; label: number; image_path: string | null};
+export type Story = {neighbor_queries: string[]; invariance_examples: string[]; projection_focus: string[]; notes: Record<string, string>};
+export type Point = {sample_id: string; x: number; y: number; label: number};
+export type Projection = {status: string; method: string; parameters: Record<string, unknown>; points: Point[]};
+export type Geometry = {effective_rank: number; singular_values: number[]; explained_variance: number[]; norms: {mean: number}};
+export type NeighborSet = {metric: string; top_k: number; queries: Array<{query_sample_id: string; query_label: number; neighbors: Array<{sample_id: string; rank: number; distance: number; same_label: boolean}>}>};
+export type Invariance = {summary: Array<{transformation: string; intensity: number; h_cosine_similarity: number; z_cosine_similarity: number}>};
+export type RunData = {
+  manifest: Manifest; samples: Sample[]; story: Story;
+  projections: {pca: Projection; tsne: Projection};
+  neighbors: {cosine: NeighborSet; l2: NeighborSet};
+  geometry: Record<'random_init' | 'trained' | 'collapsed', Geometry>;
+  invariance: Invariance;
+};

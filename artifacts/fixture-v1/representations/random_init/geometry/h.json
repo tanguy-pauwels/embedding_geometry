@@ -1,0 +1,1 @@
+{"effective_rank":7.2,"effective_rank_definition":"fixture","norms":{"min":0.7,"max":1.5,"mean":1.02,"std":0.21,"values":[0.7,0.9,1.1,1.2]},"singular_values":[1,0.92,0.85,0.81,0.74,0.69,0.61,0.55],"explained_variance":[0.19,0.16,0.14,0.13,0.11,0.09,0.08,0.06]}

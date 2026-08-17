@@ -1,0 +1,1 @@
+{"metric":"cosine","top_k":3,"queries":[{"query_sample_id":"fixture:test:003","query_label":1,"neighbors":[{"sample_id":"fixture:test:004","rank":1,"distance":0.04,"same_label":true},{"sample_id":"fixture:test:005","rank":2,"distance":0.07,"same_label":true},{"sample_id":"fixture:test:009","rank":3,"distance":0.31,"same_label":false}]}]}

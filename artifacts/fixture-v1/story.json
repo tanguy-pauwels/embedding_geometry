@@ -1,0 +1,6 @@
+{
+  "neighbor_queries": ["fixture:test:003"],
+  "invariance_examples": ["fixture:test:003"],
+  "projection_focus": ["fixture:test:003", "fixture:test:006"],
+  "notes": {"fixture:test:003": "Exemple illustratif uniquement"}
+}

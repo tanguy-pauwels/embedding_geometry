@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "fixture-v1",
+  "is_fixture": true,
+  "created_at": "2026-08-17T00:00:00Z",
+  "dataset": {"name": "synthetic-fixture", "split": "test", "sample_count": 12},
+  "seed": 17,
+  "model": {"backbone": "fixture", "h_dim": 8, "z_dim": 4},
+  "training": {"epochs": 100, "batch_size": 256, "temperature": 0.5},
+  "provenance": {"note": "Illustrative test data; never use for scientific claims."},
+  "classes": [
+    {"id": 0, "name": "avion", "color": "#00A1FD"},
+    {"id": 1, "name": "chat", "color": "#F78D4F"},
+    {"id": 2, "name": "bateau", "color": "#D9DDE2"},
+    {"id": 3, "name": "grenouille", "color": "#78D6B0"}
+  ],
+  "samples": "samples.json",
+  "metrics": "metrics.json",
+  "story": "story.json",
+  "representations": {
+    "random_init": {"geometry_h": "representations/random_init/geometry/h.json"},
+    "trained": {
+      "geometry_h": "representations/trained/geometry/h.json",
+      "neighbors_h_cosine": "representations/trained/neighbors/h_cosine.json",
+      "neighbors_h_l2": "representations/trained/neighbors/h_l2.json",
+      "projection_pca_h": "representations/trained/projections/pca_h.json",
+      "projection_tsne_h_p30_seed0": "representations/trained/projections/tsne_h_p30_seed0.json",
+      "invariance": "representations/trained/invariance/results.json"
+    },
+    "collapsed": {"geometry_h": "representations/collapsed/geometry/h.json"}
+  },
+  "files": []
+}

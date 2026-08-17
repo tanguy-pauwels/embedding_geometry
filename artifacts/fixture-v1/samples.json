@@ -1,0 +1,14 @@
+[
+  {"sample_id":"fixture:test:000","split":"test","index":0,"label":0,"image_path":"images/originals/airplane.svg"},
+  {"sample_id":"fixture:test:001","split":"test","index":1,"label":0,"image_path":"images/originals/airplane.svg"},
+  {"sample_id":"fixture:test:002","split":"test","index":2,"label":0,"image_path":"images/originals/airplane.svg"},
+  {"sample_id":"fixture:test:003","split":"test","index":3,"label":1,"image_path":"images/originals/cat.svg"},
+  {"sample_id":"fixture:test:004","split":"test","index":4,"label":1,"image_path":"images/originals/cat.svg"},
+  {"sample_id":"fixture:test:005","split":"test","index":5,"label":1,"image_path":"images/originals/cat.svg"},
+  {"sample_id":"fixture:test:006","split":"test","index":6,"label":2,"image_path":"images/originals/ship.svg"},
+  {"sample_id":"fixture:test:007","split":"test","index":7,"label":2,"image_path":"images/originals/ship.svg"},
+  {"sample_id":"fixture:test:008","split":"test","index":8,"label":2,"image_path":"images/originals/ship.svg"},
+  {"sample_id":"fixture:test:009","split":"test","index":9,"label":3,"image_path":"images/originals/frog.svg"},
+  {"sample_id":"fixture:test:010","split":"test","index":10,"label":3,"image_path":"images/originals/frog.svg"},
+  {"sample_id":"fixture:test:011","split":"test","index":11,"label":3,"image_path":"images/originals/frog.svg"}
+]

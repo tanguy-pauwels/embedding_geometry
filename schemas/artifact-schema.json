@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pauwelsml.dev/schemas/embedding-geometry/artifact-v1.json",
+  "title": "Embedding Geometry Artifact Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "is_fixture", "created_at", "dataset", "seed", "model", "training", "classes", "samples", "metrics", "story", "representations", "files"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "is_fixture": {"type": "boolean"},
+    "created_at": {"type": "string"},
+    "dataset": {
+      "type": "object",
+      "required": ["name", "split", "sample_count"],
+      "properties": {
+        "name": {"type": "string"},
+        "split": {"type": "string"},
+        "sample_count": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": true
+    },
+    "seed": {"type": "integer"},
+    "checkpoint": {"$ref": "#/$defs/checkpoint"},
+    "random_checkpoint": {"$ref": "#/$defs/checkpoint"},
+    "model": {"type": "object"},
+    "training": {"type": "object"},
+    "provenance": {"type": "object"},
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "color"],
+        "properties": {
+          "id": {"type": "integer"},
+          "name": {"type": "string"},
+          "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "samples": {"type": "string"},
+    "metrics": {"type": "string"},
+    "story": {"type": "string"},
+    "representations": {
+      "type": "object",
+      "required": ["random_init", "trained", "collapsed"],
+      "properties": {
+        "random_init": {"$ref": "#/$defs/artifactMap"},
+        "trained": {"$ref": "#/$defs/artifactMap"},
+        "collapsed": {"$ref": "#/$defs/artifactMap"}
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "checkpoint": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "binaryArtifact": {
+      "type": "object",
+      "required": ["path", "dtype", "shape", "order", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "dtype": {"const": "float32-le"},
+        "shape": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "order": {"const": "C"},
+        "sha256": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "artifactMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [{"type": "string"}, {"$ref": "#/$defs/binaryArtifact"}]
+      }
+    }
+  }
+}

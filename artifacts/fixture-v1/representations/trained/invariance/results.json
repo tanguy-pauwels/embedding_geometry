@@ -1,0 +1,7 @@
+{"protocol":{"examples_per_class":1,"intensities":[0.25,0.5,1],"repeats":2},"summary":[
+{"transformation":"crop","intensity":0.25,"count":8,"h_cosine_similarity":0.97,"z_cosine_similarity":0.94,"h_l2":0.4,"z_l2":0.2},
+{"transformation":"crop","intensity":0.5,"count":8,"h_cosine_similarity":0.89,"z_cosine_similarity":0.83,"h_l2":0.9,"z_l2":0.5},
+{"transformation":"crop","intensity":1,"count":8,"h_cosine_similarity":0.67,"z_cosine_similarity":0.58,"h_l2":1.8,"z_l2":0.9},
+{"transformation":"blur","intensity":0.25,"count":8,"h_cosine_similarity":0.99,"z_cosine_similarity":0.98,"h_l2":0.2,"z_l2":0.1},
+{"transformation":"blur","intensity":0.5,"count":8,"h_cosine_similarity":0.94,"z_cosine_similarity":0.9,"h_l2":0.6,"z_l2":0.3},
+{"transformation":"blur","intensity":1,"count":8,"h_cosine_similarity":0.82,"z_cosine_similarity":0.73,"h_l2":1.2,"z_l2":0.7}],"samples":[]}

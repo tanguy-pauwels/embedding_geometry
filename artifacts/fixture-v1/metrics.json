@@ -1,0 +1,5 @@
+{
+  "random_init": {"effective_rank_h": 7.2, "linear_probe_h_test_accuracy": 0.18, "linear_probe_z_test_accuracy": 0.14, "knn_h_test_accuracy": 0.16},
+  "trained": {"effective_rank_h": 5.1, "linear_probe_h_test_accuracy": 0.72, "linear_probe_z_test_accuracy": 0.61, "knn_h_test_accuracy": 0.67},
+  "collapsed": {"effective_rank_h": 0.0, "linear_probe_h_test_accuracy": 0.1, "linear_probe_z_test_accuracy": 0.1, "knn_h_test_accuracy": 0.1}
+}

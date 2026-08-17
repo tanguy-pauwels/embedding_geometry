@@ -1,0 +1,35 @@
+schema_version: 1
+seed: 17
+dataset:
+  name: cifar10
+  root: data
+  download: true
+model:
+  backbone: resnet18_cifar
+  h_dim: 512
+  z_dim: 128
+  projection_hidden_dim: 512
+training:
+  epochs: 100
+  batch_size: 256
+  num_workers: 8
+  temperature: 0.5
+  optimizer:
+    name: sgd
+    learning_rate: 0.3
+    momentum: 0.9
+    weight_decay: 0.0001
+  scheduler:
+    name: warmup_cosine
+    warmup_epochs: 10
+  amp: true
+  deterministic: true
+  checkpoint_every: 10
+augmentations:
+  crop_scale: [0.2, 1.0]
+  horizontal_flip_probability: 0.5
+  color_jitter_strength: 0.5
+  color_jitter_probability: 0.8
+  grayscale_probability: 0.2
+  gaussian_blur_probability: 0.5
+

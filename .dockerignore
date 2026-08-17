@@ -1,0 +1,8 @@
+.venv
+data
+runs
+artifacts
+visualization/remotion/node_modules
+visualization/remotion/out
+__pycache__
+.pytest_cache
