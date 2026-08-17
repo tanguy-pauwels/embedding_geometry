@@ -2,7 +2,7 @@
 name = "embedding-geometry"
 version = "0.1.0"
 description = "Reproducible SimCLR experiment and artifact exporter for embedding geometry videos"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
   "jsonschema>=4.25,<5",
   "numpy>=2.1,<3",

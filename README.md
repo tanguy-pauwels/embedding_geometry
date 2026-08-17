@@ -16,7 +16,7 @@ visualization/remotion/  renderer indépendant
 
 ## Installation locale
 
-Python 3.12 et [uv](https://docs.astral.sh/uv/) sont requis.
+Python 3.11 ou 3.12 et [uv](https://docs.astral.sh/uv/) sont requis. L'image GPU de référence utilise Python 3.11, comme l'image PyTorch officielle dont elle dérive.
 
 ```bash
 uv sync --frozen
@@ -63,7 +63,9 @@ docker run --rm --gpus all \
   python -m training.train --config training/config/simclr_cifar10.yaml
 ```
 
-Pour une publication, épingler également l'image de base par digest et fournir le digest de l'image finale dans `EMBEDDING_GEOMETRY_IMAGE`.
+L'image GPU cible volontairement `linux/amd64`, architecture proposée par RunPod. Sur une machine ARM64, le build nécessite une émulation amd64 configurée dans Docker.
+
+L'image de base est épinglée par digest. Pour une publication, fournir également le digest de l'image finale dans `EMBEDDING_GEOMETRY_IMAGE`.
 
 ## Visualisation
 
